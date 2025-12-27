@@ -3,6 +3,8 @@ import logging
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
+
+from tasks.custom_auth import auth_required_custom
 from .db_connection import (
     create_task, delete_task, update_task, get_tasks, get_task_by_id
 )
@@ -15,8 +17,11 @@ def task_list_view(request):
     tasks = get_tasks()
     return render(request, "task/task_list.html", {"tasks": tasks})
 
-@login_required
-def add_task_view(request):
+def access_denied_view(request):
+    return render(request, "task/access_denied.html")
+
+@auth_required_custom
+def add_task_view(request):   
     if request.method == "POST":
         create_task(
             request.POST["title"],
@@ -26,8 +31,8 @@ def add_task_view(request):
         return redirect("/")
     return render(request, "task/add_task.html")
 
-@login_required
 def edit_task_view(request, task_id):
+
     task = get_task_by_id(task_id)
     if not task:
         return redirect("/")
@@ -44,14 +49,14 @@ def edit_task_view(request, task_id):
 
     return render(request, "task/edit_task.html", {"task": task})
 
-@login_required
+
 def delete_task_view(request, task_id):
     if request.method == "POST":
         delete_task(task_id)
     return redirect("/")
 
 
-
+@auth_required_custom
 @csrf_exempt
 def task_api(request):
     try:
@@ -72,7 +77,8 @@ def task_api(request):
     except Exception as e:
         logger.error(str(e))
         return JsonResponse({"error": str(e)}, status=500)
-
+    
+@auth_required_custom
 @csrf_exempt
 def task_update_api(request, task_id):
     try:

@@ -20,7 +20,14 @@
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
         <span class="navbar-brand mb-0 h1">To-Do Application</span>
-        <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
+
+        <!-- <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a> -->
+         {% if user.is_authenticated %}
+            <span class="text-white me-2">Hi, {{ user.username }}</span>
+            <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
+        {% else %}
+            <a href="/login/" class="btn btn-outline-light btn-sm">Login</a>
+        {% endif %}
     </div>
 </nav>
 
