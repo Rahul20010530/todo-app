@@ -1,0 +1,28 @@
+{% extends "task/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        Add Task
+    </div>
+
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input name="title" class="form-control" placeholder="Enter title" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" placeholder="Enter description"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">Add Task</button>
+            <a href="/" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
